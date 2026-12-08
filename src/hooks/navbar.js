@@ -15,6 +15,7 @@ export default function navbar() {
   let W = 0, restX = [], restY = links.map((_, i) => (i === 0 ? UP : DOWN));
   let cur = 0, hover = -1, running = false, easing = null, phX = 0, mouse = null;
   let pts = [];
+  let ready = false; // false while the desktop bar is hidden (phone): nothing to measure or draw
 
   const mk = links.map((_, i) => {
     const el = document.createElement('div');
@@ -32,6 +33,8 @@ export default function navbar() {
     G = document.getElementById('items').offsetLeft; // 0 on phones, where the side panel is hidden
     const nb = nav.getBoundingClientRect();
     restX = links.map(l => { const r = l.getBoundingClientRect(); return r.left - nb.left + r.width / 2; });
+    ready = W - G > 50 && restX.every(x => Number.isFinite(x));
+    if (!ready) return; // hidden on phones: avoids NaN in the rope path
     const rx = [G, ...restX, W];
     pts = [];
     for (let j = 0; j <= N; j++) {
@@ -54,6 +57,7 @@ export default function navbar() {
   function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
   function frame(now) {
+    if (!ready) { running = false; return; }
     let energy = 0;
 
     if (easing) {
@@ -89,6 +93,7 @@ export default function navbar() {
     // keyframes pin the rope
     mk.forEach((m, i) => {
       const q = pos(i), j = Math.round((restX[i] - G) / ((W - G) / N)), p = pts[j];
+      if (!p) return;                                   // bar not measured yet (hidden / zero width): nothing to pin, and no crash
       p.x = q.x; p.y = q.y; p.vx = p.vy = 0;
       m.el.style.left = q.x + 'px'; m.el.style.top = q.y + 'px';
     });

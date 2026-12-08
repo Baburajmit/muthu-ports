@@ -19,8 +19,15 @@ function VNav() {
   useEffect(() => {
     if (!open) return undefined;
     const k = (e) => { if (e.key === 'Escape') setOpen(false); };
+    // the open menu closes by itself as soon as the page is scrolled (or swiped / wheeled) outside the menu
+    const y0 = window.scrollY, close = () => setOpen(false);
+    const sc = () => { if (Math.abs(window.scrollY - y0) > 6) close(); };
+    const gest = (e) => { if (!e.target.closest || !e.target.closest('#vpanel')) close(); };
     window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
+    window.addEventListener('scroll', sc, { passive: true });
+    document.addEventListener('wheel', gest, { passive: true });
+    document.addEventListener('touchmove', gest, { passive: true });
+    return () => { window.removeEventListener('keydown', k); window.removeEventListener('scroll', sc); document.removeEventListener('wheel', gest); document.removeEventListener('touchmove', gest); };
   }, [open]);
   return (
     <>
