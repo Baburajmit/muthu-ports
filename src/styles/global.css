@@ -1,0 +1,21 @@
+/* DARK ORANGE RADIAL GLOW BACKGROUND */
+body { 
+    background: #0a0603; 
+    background-image: radial-gradient(circle at 50% 50%, #6a300a 0%, #0a0603 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff; 
+    min-height: 100vh; 
+    padding: 20px 0 0 0; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+}
+
+/* ===== RULER SCROLLBAR ===== */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+#ruler { position: fixed; right: 0; top: 0; width: 46px; height: 100vh; z-index: 50; cursor: pointer; touch-action: none; }
+
+/* every section now starts at the left edge of the screen; Home keeps its previous position */
+.home-bg { margin-left: 20px; width: calc(100% - 20px); }

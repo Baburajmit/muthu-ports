@@ -1,0 +1,39 @@
+.tn-section { position: relative; width: 100%; text-align: center; padding: 40px 2vw 50px; box-sizing: border-box; overflow: hidden; contain: paint; }
+
+/* 960x540 design space, scaled with one transform */
+.tn-title { margin: 0 0 24px; font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; line-height: 1.05; font-size: clamp(48px, 9vw, 150px);
+  background: linear-gradient(#ff8a2b 35%, rgba(255, 138, 43, 0) 105%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tn-view { --sc: 1; position: relative; width: min(100%, 1280px, calc((100vh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; outline: none; }
+.tn-stage { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform: scale(var(--sc)); transform-origin: 0 0; opacity: 0; transition: opacity .4s; }
+.tn-stage.is-ready { opacity: 1; }
+.tn-stage.is-busy { pointer-events: none; }
+
+/* one jigsaw piece: static hit area + lifting piece > inner > soft shadow, edge, front face, back face (next image) */
+.pz-cell { position: absolute; pointer-events: none; }
+.pz-cell:hover { z-index: 60 !important; }
+.pz { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.pz-cell:hover .pz { transform: translateY(-3px); }
+.pz-hit { position: absolute; inset: 0; display: block; clip-path: var(--cp); pointer-events: auto; }
+.pz-in { position: absolute; inset: 0; }
+.is-busy .pz-in { will-change: transform; }
+.pz-in > i { position: absolute; inset: 0; display: block; }
+.pz-in > i { clip-path: var(--cp); }
+.pz-f, .pz-b { background-repeat: no-repeat; }
+/* the piece turns by squashing horizontally; data-b marks the half of the turn where the back face (next image) shows */
+.pz-in[data-b] .pz-f, .pz-in:not([data-b]) .pz-b { visibility: hidden; }
+.pz-f { background-image: var(--cu); background-size: var(--cw) var(--ch); background-position: calc(var(--cx) - var(--px)) calc(var(--cy) - var(--py)); }
+.pz-b { transform: scaleX(-1); background-image: var(--nu); background-size: var(--nw) var(--nh); background-position: calc(var(--nx) - var(--px)) calc(var(--ny) - var(--py)); }
+.pz-f svg, .pz-b svg { position: absolute; inset: 0; z-index: 1; }
+
+.tn-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px; }
+.tn-dots { width: 88px; overflow: hidden; }
+.tn-dots-track { display: flex; width: max-content; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.tn-dot { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; transition: transform .5s cubic-bezier(.4, 0, .2, 1), opacity .5s; }
+.tn-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .35); transition: transform .5s cubic-bezier(.4, 0, .2, 1), background .3s, box-shadow .3s; }
+.tn-dot.is-on::before { transform: scale(1.7); background: #ff8a2b; box-shadow: 0 0 8px rgba(255, 138, 43, .7); }
+.tn-dot.is-edge { transform: scale(.65); }
+.tn-dot.is-out { opacity: 0; pointer-events: none; }
+.tn-dot:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .pz { transition: none; } }
+.tn-nav .lf-arrow { display: grid; place-items: center; padding: 0; line-height: 0; }
+.tn-nav .lf-arrow svg { display: block; margin: auto; }

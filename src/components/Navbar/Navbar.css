@@ -1,0 +1,121 @@
+/* KEYFRAME NAVBAR */
+
+.navbar {
+    position: relative;
+    margin: 0 auto;
+    width: min(900px, calc(100% - 20px));
+    height: 104px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    overflow: hidden;
+    z-index: 100;
+    user-select: none;
+  }
+  .track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .track path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+
+  /* Side scroll info */
+  .side {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 100px;
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+  }
+  .side .title { position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 6px; color: #b5b5b5; }
+  .side .title svg { width: 11px; height: 11px; stroke: var(--accent); fill: none; stroke-width: 1.6; }
+  .ctrl { position: absolute; left: 12px; top: 30px; display: flex; align-items: center; gap: 8px; }
+  .ctrl button {
+    background: none; border: 0; padding: 4px; cursor: pointer; color: var(--text);
+    display: grid; place-items: center; transition: color .2s, opacity .2s;
+  }
+  .ctrl button:hover:not(:disabled) { color: #fff; }
+  .ctrl button:disabled { opacity: .3; cursor: default; }
+  .ctrl button:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
+  .ctrl svg { width: 9px; height: 9px; fill: currentColor; }
+  .ctrl .mid { color: var(--accent); }
+  .side .name { position: absolute; left: 12px; bottom: 16px; font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .side .name b { font-weight: 400; color: var(--text); margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+  .items { position: absolute; left: 100px; right: 0; top: 0; bottom: 0; display: flex; padding-top: 52px; }
+  /* Premiere Pro UI text: Adobe Clean (Spectrum), with Segoe UI as the Windows UI fallback */
+  .items a {
+    flex: 1; text-align: center; text-decoration: none;
+    font-family: "Adobe Clean", "Adobe Clean UX", "Source Sans Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: clamp(12px, 1.8vw, 14px); font-weight: 400; letter-spacing: 0; line-height: 44px;
+    color: #a1a1a1; -webkit-font-smoothing: antialiased;
+    transition: color .25s; white-space: nowrap;
+  }
+  .items a:hover { color: #e6e6e6; }
+  .items a.active { color: var(--accent); }
+  .items a:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: 4px; }
+
+  /* Blue playhead line */
+  .playhead { position: absolute; top: 0; left: 0; width: 1.5px; height: 56px; background: var(--accent); pointer-events: none; }
+  .playhead::before {
+    content: ""; position: absolute; top: 0; left: 50%; width: 11px; height: 9px; background: var(--accent);
+    transform: translateX(-50%); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  }
+
+  /* Keyframe marker: two triangles joined (diamond) + number */
+  .marker {
+    position: absolute; width: 24px; height: 24px; transform: translate(-50%, -50%);
+    cursor: grab; touch-action: none; z-index: 2;
+  }
+  .marker.dragging { cursor: grabbing; }
+  .dia {
+    position: absolute; inset: 6px; background: var(--line);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    transition: background .3s;
+  }
+  .marker:hover .dia { background: #c8c8c8; }
+  .marker.active .dia { background: var(--accent); }
+  .num {
+    position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: -2px;
+    font: 8px/1 Consolas, "Courier New", monospace; color: #666; letter-spacing: .04em; pointer-events: none;
+    transition: color .3s;
+  }
+  .marker.active .num { color: #5aa2ff; }
+
+  /* eight items: keep long names inside their space */
+  .side .name { font-size: 12px; }
+  @media (max-width: 700px) { .items a { font-size: 11px; } }
+  @media (max-width: 600px) {
+    .side { display: none; }
+    .items { left: 0; }
+    .items a { font-size: clamp(7px, 2.1vw, 11px); }
+  }
+
+  /* ===== Home: normal bar. After Home (.floating): tiny keyframe strip, expands on hover / focus / tap ===== */
+  .navbar.floating + * { margin-top: 104px; }      /* holds the bar's place so the page does not jump */
+  #home { scroll-margin-top: 200px; }              /* the Home link returns to the very top */
+  .navbar.away:not(.floating) { opacity: 0 !important; transform: translateY(-24px) !important; pointer-events: none !important; visibility: hidden !important; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .navbar:not(.floating) { transition: opacity .25s, transform .25s, visibility 0s; }
+  .mini { display: none; }
+  .navbar.floating {
+    position: fixed; top: 8px; left: 0; right: 0;
+    --mini: 76px;                                  /* half width of the collapsed strip */
+    clip-path: inset(0 calc(50% - var(--mini)) 76px calc(50% - var(--mini)) round 14px);
+    transition: clip-path .4s cubic-bezier(.4, 0, .2, 1) .12s;
+    outline: none; cursor: pointer;
+  }
+  .navbar.floating > :not(.mini) { opacity: 0; visibility: hidden; transition: opacity .15s .1s, visibility 0s .52s; }
+  .navbar.floating > .mini {
+    position: absolute; top: 0; left: 50%; width: 152px; height: 28px; margin-left: -76px; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--border); border-radius: 14px; transition: opacity .2s .35s;
+  }
+  .mini::before { content: ''; position: absolute; left: 20px; right: 20px; top: 50%; height: 1px; background: rgba(255, 255, 255, .55); }
+  .mini i { position: relative; width: 7px; height: 7px; background: #d0d0d0; transform: rotate(45deg); }
+  .mini i.active { background: var(--accent); }
+
+  .navbar.floating:focus-within { clip-path: inset(0 0 0 0 round 16px); transition-delay: 0s; cursor: default; }
+  .navbar.floating:focus-within > :not(.mini) { opacity: 1; visibility: visible; transition: opacity .25s .12s, visibility 0s; }
+  .navbar.floating:focus-within > .mini { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  @media (hover: hover) {
+    .navbar.floating:hover { clip-path: inset(0 0 0 0 round 16px); transition-delay: 0s; cursor: default; }
+    .navbar.floating:hover > :not(.mini) { opacity: 1; visibility: visible; transition: opacity .25s .12s, visibility 0s; }
+    .navbar.floating:hover > .mini { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .navbar.floating, .navbar.floating > * { transition: none !important; } }

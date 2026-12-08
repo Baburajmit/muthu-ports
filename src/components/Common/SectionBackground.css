@@ -1,0 +1,46 @@
+/* Section backgrounds. One pattern per section, all static or transform-only, and paused while the section is off-screen. */
+.has-sbg { isolation: isolate; }
+
+/* shared ambient light: the Home page's orange centre fading to dark sides, so every section reads as one continuous page */
+.has-sbg.has-sbg { background: radial-gradient(ellipse 75% 80% at 50% 50%, #4e240a 0%, #0a0603 82%), #0a0603; }
+.vfx-section.has-sbg { background: radial-gradient(ellipse 75% 80% at 50% 50%, #431f09 0%, #0a0603 82%), #0a0603; } /* slightly calmer behind the VFX cards */
+
+.sbg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: layout paint style; }
+.sbg i, .sbg b, .sbg .flow { animation-play-state: paused; }
+.sbg i, .sbg b { position: absolute; display: block; }
+.sbg.is-active i, .sbg.is-active b, .sbg.is-active .flow { animation-play-state: running; }
+.sbg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* separator: a plain thin white line along the top edge of each section; overlay only, no layout space */
+.sbg-wave { position: absolute; left: 0; right: 0; top: 0; height: 6px; display: block; pointer-events: none; background: rgba(255, 255, 255, .75); }
+
+/* wavedots (Long Form): a halftone surface of dots rolling like hills, anchored to the bottom and faded toward the sides. Static. */
+.sbg--wavedots i { inset: 0; background: url('../../assets/images/wave-dots.svg') center bottom / 100% auto no-repeat;
+  background-position-y: calc(100% - clamp(40px, 8vw, 150px));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  transform-origin: 50% 100%; will-change: transform; animation: sbg-roll 11s ease-in-out infinite; }
+@keyframes sbg-roll { 0%, 100% { transform: translate3d(-1%, 0, 0) scaleY(1); } 50% { transform: translate3d(1%, -8px, 0) scaleY(1.04); } }
+
+/* grid (Shorts): fine box grid with one thin scan line; the cells themselves light up under the cursor (InteractiveField boxes) */
+.sbg--grid i { inset: 0; background-image: linear-gradient(rgba(255, 138, 43, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 138, 43, .07) 1px, transparent 1px); background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
+.sbg--grid b { left: 0; top: 0; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(255, 138, 43, .4), transparent); animation: sbg-sweep 16s linear infinite; }
+@keyframes sbg-sweep { from { transform: translateX(-2vw); } to { transform: translateX(102vw); } }
+
+/* network (Thumbnails): a triangulated web of fine lines joined by small nodes. Static, seamless tile. */
+.sbg--network i { inset: 0; background: url('../../assets/images/network.svg') 0 0 / 400px 400px repeat; opacity: .22; }
+
+/* mesh (VFX): triangular wireframe lattice, faded out behind the screen. Static, so the curtain animation keeps the frame budget. */
+.sbg--mesh i { inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255, 213, 128, .06) 0 1px, transparent 1px 44px), repeating-linear-gradient(60deg, rgba(255, 213, 128, .06) 0 1px, transparent 1px 44px), repeating-linear-gradient(-60deg, rgba(255, 213, 128, .06) 0 1px, transparent 1px 44px);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, transparent 25%, #000 100%); mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, transparent 25%, #000 100%); }
+/* the single Spider-Man web: a quarter web in the VFX section's top-left corner */
+.sbg .web { position: absolute; top: 0; left: 0; width: min(26vw, 340px); height: auto; fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 1; }
+
+/* flow (Skills): two white curves that glide sideways forever (transform only) */
+.sbg .flow { position: absolute; left: 0; width: 200%; height: 30%; fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: 2; stroke-dasharray: 12 9; will-change: transform; animation: sbg-flow 40s linear infinite; }
+.sbg .flow--a { top: 16%; }
+.sbg .flow--b { top: 54%; stroke: rgba(255, 255, 255, .13); stroke-dasharray: 3 9; animation-duration: 58s; animation-direction: reverse; }
+@keyframes sbg-flow { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) { .sbg i, .sbg b, .sbg .flow { animation: none; } }
+[data-perf] .sbg i, [data-perf] .sbg b { animation: none; }

@@ -1,0 +1,9 @@
+/* Design tokens */
+:root {
+    --panel: #1c1c1c;
+    --border: #333;
+    --line: #6d6d6d;
+    --text: #8a8a8a;
+    --text-active: #ffffff;
+    --accent: #2d8cff;
+  }

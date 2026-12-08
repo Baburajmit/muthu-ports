@@ -1,0 +1,37 @@
+.cp { position: absolute; inset: 0; background: transparent; overflow: hidden; } /* see-through: the thumbnail underneath stays visible until the video really plays */
+.cp:fullscreen { width: 100vw; height: 100vh; }
+.cp-mount, .cp-mount iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* a transparent layer over the video: clicks toggle playback and YouTube's own hover UI (title, share) never receives the pointer */
+/* poster over the iframe until the first frame plays, so YouTube's title / logo never flashes */
+.cp-cover { position: absolute; inset: 0; z-index: 1; background: #000 center / cover no-repeat; pointer-events: none; transition: opacity .25s; }
+.cp-cover.is-off { opacity: 0; visibility: hidden; }
+.cp-hit { z-index: 1; position: absolute; inset: 0 0 44px 0; width: 100%; border: 0; background: transparent; cursor: pointer; padding: 0; }
+.cp-big { z-index: 1; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(0, 0, 0, .55); display: grid; place-items: center; pointer-events: none; }
+.cp-big svg { width: 46%; height: 46%; fill: #fff; margin-left: 6%; }
+.cp-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 22px 10px 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); font: 500 12px/1 Manrope, system-ui, sans-serif; color: #fff; user-select: none; }
+.cp-row { display: flex; align-items: center; gap: 8px; }
+.cp-b { width: 30px; height: 30px; flex: none; border: 0; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; border-radius: 6px; }
+.cp-b:focus-visible { outline: 2px solid #ff8a2b; }
+.cp-b svg { width: 20px; height: 20px; fill: #fff; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.cp-b svg path[d^="M4 9V4"], .cp-b svg path[d^="M4 9v6"], .cp-b svg path[d^="M12 15"] { fill: none; }
+.cp-vol { display: flex; align-items: center; }
+.cp-vol input { width: 64px; }
+.cp-seek { flex: 1; min-width: 40px; }
+.cp-fill { flex: 1; }
+.cp-time { flex: none; font-variant-numeric: tabular-nums; opacity: .9; }
+.cp input[type=range] { accent-color: #ff8a2b; height: 18px; cursor: pointer; }
+.cp-menu { position: absolute; right: 8px; bottom: 44px; list-style: none; background: rgba(20, 20, 20, .95); border-radius: 8px; padding: 4px; }
+.cp-menu button { display: block; width: 100%; text-align: left; background: transparent; color: #fff; border: 0; padding: 7px 14px; font: inherit; cursor: pointer; border-radius: 6px; }
+.cp-menu button.on { color: #ff8a2b; }
+.cp-note { position: absolute; right: 8px; bottom: 44px; max-width: 70%; background: rgba(20, 20, 20, .95); padding: 6px 10px; border-radius: 6px; font-size: 11px; line-height: 1.4; }
+
+/* Hide YouTube's own UI (title, channel logo, share / watch later, "More videos", YouTube logo): all of it is drawn at the iframe's top and bottom edges.
+   The iframe is made taller than the box and pushed up/down, so those edges fall outside the box (overflow: hidden) while the video itself stays centred and uncropped. */
+.cp { --x: 100px; }
+.cp:fullscreen { --x: 120px; }
+.cp .cp-mount iframe { top: calc(var(--x) * -1); bottom: auto; height: calc(100% + var(--x) * 2); pointer-events: none; }
+.cp-hit { inset: 0; }
+/* custom controls fade out while playing and the pointer is idle */
+.cp-bar { transition: opacity .3s; }
+.cp.is-idle .cp-bar { opacity: 0; pointer-events: none; }
+.cp.is-idle, .cp.is-idle .cp-hit { cursor: none; }

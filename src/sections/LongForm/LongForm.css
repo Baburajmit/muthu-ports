@@ -1,0 +1,85 @@
+.lf-section { position: relative; width: 100%; text-align: center; padding: 0 0 40px; }
+.lf-eyebrow { position: absolute; left: 0; right: 0; top: 0; z-index: 0; margin: 0; pointer-events: none; user-select: none; -webkit-user-select: none;
+  font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .12em; line-height: .95; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(clamp(60px, 11vw, 200px) * min(1, 9 / var(--n, 9))); color: #f8a91f; opacity: 0.45;
+  /* bottom fade, same technique as the EDITOR text: an alpha mask, the colour itself is untouched */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%); }
+
+.hc-host { width: 100%; display: flex; justify-content: center; overflow: hidden; padding-top: 40px; } /* the strings run through this space up to the separator line */
+.hc-view { position: relative; flex: none; }
+.hc-stage { z-index: 1; position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.hc-ropes { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; will-change: transform; } /* own layer: string repaints never touch the cards */
+.hc-rope { fill: none; stroke: #d9d2c4; stroke-opacity: .75; stroke-linecap: round; }
+.hc-rope-main { stroke: #f3efe6; stroke-opacity: .95; }
+
+.hc-card { position: absolute; left: 0; top: 0; will-change: transform; touch-action: none; }
+.hc-side { cursor: grab; }
+.hc-side:active { cursor: grabbing; }
+.hc-side:focus-visible { outline: 3px solid #2d8cff; outline-offset: 4px; }
+/* depth: farther layers are darker, smaller, with tighter and fainter shadows; nearer layers cast deeper ones */
+.hc-card { --sh-y: calc(6px - var(--d) * 1px); --sh-b: calc(14px - var(--d) * 2px); --sh-a: calc(.6 - var(--d) * .1); --in-a: 0; --to: 1; }
+.hc-main { --sh-y: 8px; --sh-b: 18px; --sh-a: .6; --in-a: .25; --to: 1; }
+.hc-d1 { --bc: #9a8350; --bs: #6f5d38; --r: 24px; --bw: 5px; --to: .87; }
+.hc-d2 { --bc: #5f4e2c; --bs: #473a20; --r: 14px; --bw: 5px; --to: .74; }
+.hc-d3 { --bc: #473a22; --bs: #33291a; --r: 11px; --bw: 4px; --to: .61; }
+.hc-body { position: absolute; inset: 0; transform-origin: 0 0; }
+.hc-frame, .hc-shade { position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--r, 44px); pointer-events: none; }
+/* every card = recessed video plane between a frame and a light/shade layer */
+.hc-frame { border: var(--bw, 20px) solid var(--bc, #ffd580);
+  box-shadow: 0 var(--sh-y) var(--sh-b) rgba(0, 0, 0, var(--sh-a)), inset 0 0 0 1px rgba(255, 255, 255, var(--in-a)); } /* one soft shadow: no glow, no second layer */
+.hc-vid { position: absolute; inset: var(--bw, 20px); border-radius: calc(var(--r, 44px) - var(--bw, 20px)); background: #000; } /* no overflow clip: the frame border covers the corners, so no masking surface per card */
+/* the shade is one black layer whose opacity follows the spin (set from JS); rounded itself, so no clipping surface is needed */
+.hc-dk { position: absolute; inset: 0; display: block; border-radius: var(--r, 44px); background: #000; opacity: 0; will-change: opacity; }
+.hc-side .hc-vid { pointer-events: none; } /* thumbnails round their own corners */
+.hc-side .hc-thumb { border-radius: inherit; }
+.hc-vid iframe { opacity: 0; transition: opacity .4s; }
+.hc-vid iframe.is-loaded { opacity: 1; }
+@keyframes lf-in { from { opacity: 0; } }
+/* side thumbnails no longer fade in: that fade made cards blink when they changed place */
+.hc-thumb, .hc-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.hc-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #8a7a55; font-size: 30px; line-height: 1.4; }
+
+/* the golden frame is the handle: only its four edges catch the pointer, so the video controls stay clickable */
+.hc-strip { position: absolute; z-index: 3; cursor: grab; }
+.hc-strip:active { cursor: grabbing; }
+.hc-strip-t { left: 0; top: 0; width: 100%; height: 22px; }
+.hc-strip-b { left: 0; bottom: 0; width: 100%; height: 22px; }
+.hc-strip-l { left: 0; top: 22px; bottom: 22px; width: 22px; }
+.hc-strip-r { right: 0; top: 22px; bottom: 22px; width: 22px; }
+
+/* knot where the string is tied on */
+.hc-knot { position: absolute; left: 50%; top: -8px; width: 16px; height: 12px; margin-left: -8px; z-index: 6; border-radius: 50% 50% 45% 45%; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #f6f1e4, #b9ae96 60%, #7d7360); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.hc-main .hc-knot { top: -16px; width: 22px; height: 16px; margin-left: -11px; }
+.hc-d1 .hc-knot { width: 13px; height: 10px; margin-left: -6px; top: -10px; }
+.hc-d2 .hc-knot, .hc-d3 .hc-knot { width: 9px; height: 7px; margin-left: -4px; top: -7px; }
+
+@media (max-width: 720px) { .hc-host { padding-top: 46px; } }
+
+/* previous / next arrows and slide dots under the main card */
+.lf-nav { position: absolute; z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; }
+.lf-dots { display: flex; align-items: center; gap: 10px; }
+.lf-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255, 213, 128, .4); transition: width .25s, height .25s, background .25s; }
+.lf-dot:hover:not(:disabled) { background: rgba(255, 213, 128, .75); }
+.lf-dot.is-on { width: 13px; height: 13px; background: #ffd580; box-shadow: 0 0 10px rgba(255, 160, 50, .55); }
+@media (max-width: 720px) { .lf-nav { gap: 10px; } .lf-arrow { width: 36px; height: 36px; } }
+.lf-dot:focus-visible { outline: 2px solid #2d8cff; outline-offset: 3px; }
+.lf-dot:disabled { cursor: default; }
+
+/* the dotted background stays, but does not drift behind this section: one fewer moving full-width layer */
+/* the dotted wave rolls very slowly (a transform only, on its own layer); it pauses off-screen and in light mode */
+.lf-nav .sh-dot::before { background: rgba(255, 213, 128, .45); }
+.lf-nav .sh-dot.is-on::before { background: #ffd580; box-shadow: 0 0 10px rgba(255, 160, 50, .55); }
+/* light mode (slow GPUs): flat frames, no shadows, shade layer is static */
+[data-perf] .hc-frame { box-shadow: none; }
+[data-perf] .hc-dk { will-change: auto; }
+[data-perf] .hc-side .hc-thumb { transition: none; animation: none; }
+
+/* ---- performance pass: flat, cheap rendering ---- */
+/* no blurred shadows at all (only the 1px inner ring stays) */
+.hc-frame { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, var(--in-a)); }
+/* the per-card shade layer is replaced by a static dimming of the thumbnail (--to, blended by JS while a card travels so there is no brightness pop when it lands) */
+.hc-dk { display: none; }
+.hc-thumb { opacity: var(--to, 1); }
+/* no fades on pictures and controls; the video iframe keeps its short fade-in so the player's black first frame is never shown abruptly */
+.lf-section .hc-thumb, .lf-section .lf-dot, .lf-section .lf-arrow { transition: none; animation: none; }

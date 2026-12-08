@@ -1,0 +1,8 @@
+/* Round prev / next arrow shared by the Long Form and Thumbnails sections */
+.lf-arrow { width: 42px; height: 42px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: #ffd580; background: rgba(20, 16, 10, .55); border: 1.5px solid rgba(255, 213, 128, .5); transition: background .2s, color .2s, transform .2s, border-color .2s; }
+.lf-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lf-arrow:hover:not(:disabled) { background: #ffd580; color: #1a1408; border-color: #ffd580; transform: scale(1.08); }
+.lf-arrow:active:not(:disabled) { transform: scale(.94); }
+.lf-arrow:focus-visible { outline: 2px solid #2d8cff; outline-offset: 3px; }
+.lf-arrow:disabled { cursor: default; }

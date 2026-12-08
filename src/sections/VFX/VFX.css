@@ -1,0 +1,33 @@
+.vfx-section { --H: min(100vh, calc(100vw * 860 / 1588)); --H: min(100svh, calc(100vw * 860 / 1588)); --sh: calc(100vw * 322 / 2036); --sw0: 55vw;
+  --maxh: calc(var(--H) - var(--sh) - 2.2vw - 78px); --sw: max(180px, min(var(--sw0), calc(var(--maxh) * 1369 / 743)));
+  position: relative; width: 100vw; height: var(--H); margin: 0 0 0 calc(50% - 50vw); padding: 0 !important; overflow: hidden; box-sizing: border-box;
+  background: radial-gradient(ellipse 45% 22% at 50% 68%, rgba(150, 58, 0, .5), rgba(150, 58, 0, 0)), radial-gradient(ellipse 62% 80% at 50% 30%, rgba(176, 70, 0, .62), rgba(72, 28, 4, .5) 50%, #060403 100%), #060403; }
+.vfx-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 45%; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 100% at 50% 0%, rgba(46, 21, 3, 1) 0%, rgba(46, 21, 3, .75) 35%, rgba(46, 21, 3, .3) 70%, rgba(46, 21, 3, 0) 100%); }
+@media (max-width: 720px) { .vfx-section { --sw0: 82vw; } }
+.vx-title { position: absolute; top: 14px; left: 0; right: 0; margin: 0; text-align: center; font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; line-height: 1;
+  font-size: clamp(32px, 4.2vw, 72px); color: #ff8a2b; z-index: 3; }
+.vx-seats { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; z-index: 2; pointer-events: none; user-select: none; }
+.vx-box { position: absolute; left: 50%; bottom: calc(var(--sh) + 2.2vw); width: var(--sw); aspect-ratio: 1369 / 743; transform: translateX(-50%); z-index: 1; cursor: pointer; }
+.vx-box::before { content: ''; position: absolute; inset: -5% -4% -7%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 52% 56% at 50% 52%, rgba(0, 0, 0, .6), rgba(0, 0, 0, .28) 55%, rgba(0, 0, 0, 0) 100%); }
+.vx-shape { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; filter: drop-shadow(0 .5vw .7vw rgba(0, 0, 0, .75)) drop-shadow(0 1.6vw 2.6vw rgba(0, 0, 0, .6)); }
+.vx-view { position: absolute; inset: 0; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; background: #000; }
+.vx-view::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; box-shadow: inset 0 0 6vw rgba(0, 0, 0, .4); }
+.vx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform, opacity, filter; }
+
+/* theatre curtains: two pleated velvet panels (see makeCurtain) */
+.vx-curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.vx-curtain i { position: absolute; top: 0; bottom: 0; width: 50.2%; display: block; will-change: transform;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .38)),
+    repeating-linear-gradient(90deg, #3a040b 0, #8c0f1f 3.2%, #b3182b 4.6%, #8c0f1f 6%, #3a040b 9.5%); }
+.vx-cl { left: 0; transform-origin: 0 0; box-shadow: 2px 0 8px rgba(0, 0, 0, .5); }
+.vx-cr { right: 0; transform-origin: 100% 0; box-shadow: -2px 0 8px rgba(0, 0, 0, .5); }
+
+.vx-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: clamp(28px, 3.4vw, 48px); height: clamp(28px, 3.4vw, 48px); padding: 0; display: grid; place-items: center; z-index: 4;
+  border-radius: 50%; cursor: pointer; color: #ffd580; background: rgba(20, 12, 6, .55); border: 1.5px solid rgba(255, 213, 128, .6); transition: background .2s, color .2s, transform .2s; }
+.vx-arrow svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.vx-arrow:hover:not(:disabled) { background: #ffd580; color: #1a1408; transform: translateY(-50%) scale(1.08); }
+.vx-arrow:disabled { opacity: .5; cursor: default; }
+.vx-arrow:focus-visible { outline: 2px solid #2d8cff; outline-offset: 3px; }
+.vx-l { right: calc(100% + clamp(14px, 4vw, 80px)); } .vx-r { left: calc(100% + clamp(14px, 4vw, 80px)); }
+.vx-note { position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: #b87a4a; font-size: 14px; margin: 0; z-index: 3; }
